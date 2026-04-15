@@ -3,7 +3,6 @@ products = []
 def add_product():
     name = input("Enter product name: ")
 
-    # Duplicate check
     for product in products:
         if product["name"].lower() == name.lower():
             print("Product already exists")
@@ -46,6 +45,26 @@ def update_product():
     print("Product not found")
 
 
+def sell_product():
+    name = input("Enter product name to sell: ")
+
+    for product in products:
+        if product["name"].lower() == name.lower():
+
+            qty = int(input("Enter quantity to sell: "))
+
+            if qty > product["quantity"]:
+                print("Not enough stock ❌")
+            else:
+                product["quantity"] -= qty
+                print("Product sold successfully ✅")
+                print(f"Remaining stock: {product['quantity']}")
+
+            return
+
+    print("Product not found")
+
+
 def view_products():
     if not products:
         print("No products available")
@@ -58,8 +77,9 @@ def menu():
     while True:
         print("\n1. Add Product")
         print("2. Update Product")
-        print("3. View Products")
-        print("4. Exit")
+        print("3. Sell Product")
+        print("4. View Products")
+        print("5. Exit")
 
         choice = input("Enter choice: ")
 
@@ -68,8 +88,10 @@ def menu():
         elif choice == "2":
             update_product()
         elif choice == "3":
-            view_products()
+            sell_product()
         elif choice == "4":
+            view_products()
+        elif choice == "5":
             break
         else:
             print("Invalid choice")
